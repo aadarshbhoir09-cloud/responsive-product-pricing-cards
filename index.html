@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="OrbitFlow SaaS Pricing Plans — Responsive Product Pricing Cards for InternCircle Project 03. Compare Starter, Pro, and Team plans with Monthly and Yearly billing." />
+  <title>OrbitFlow — Responsive Product Pricing Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient animated background -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Skip link for keyboard accessibility -->
+  <a class="skip-link" href="#pricing">Skip to pricing plans</a>
+
+  <!-- Header / Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="OrbitFlow Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21C16.97 21 21 16.97 21 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+            <circle cx="17.5" cy="6.5" r="2.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">Orbit<span>Flow</span></span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#compare">Compare</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button type="button" class="btn btn-ghost" id="login-btn">Log in</button>
+          <button type="button" class="btn btn-nav-cta" id="nav-cta-btn">Get Started</button>
+        </div>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Pricing Heading -->
+    <section class="pricing-section" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="hero-header reveal">
+          <span class="eyebrow-pill">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Simple, transparent SaaS pricing
+          </span>
+          <h1 id="pricing-heading">
+            Pick the plan that grows<br class="desktop-break" />
+            with your <span class="gradient-text">ambition</span>
+          </h1>
+          <p class="hero-subtitle">
+            Flexible workspaces, seamless automation, and zero hidden fees.
+            Switch between monthly and yearly billing anytime.
+          </p>
+
+          <!-- Billing Toggle -->
+          <div class="billing-toggle-wrap">
+            <div class="billing-toggle" role="group" aria-label="Billing cycle">
+              <span class="toggle-thumb" id="toggle-thumb" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="toggle-btn is-active"
+                id="btn-monthly"
+                data-billing="monthly"
+                aria-pressed="true"
+              >
+                Monthly
+              </button>
+              <button
+                type="button"
+                class="toggle-btn"
+                id="btn-yearly"
+                data-billing="yearly"
+                aria-pressed="false"
+              >
+                Yearly
+                <span class="save-badge">Save 20%</span>
+              </button>
+            </div>
+            <p class="billing-note" id="billing-status" aria-live="polite">
+              Showing monthly prices in INR (₹). Switch to yearly to save 20%.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pricing Cards Grid -->
+        <div class="pricing-grid">
+          <!-- Starter Card -->
+          <article class="pricing-card reveal" data-plan="starter" aria-labelledby="plan-starter-title">
+            <div class="card-visual visual-starter" aria-hidden="true">
+              <div class="visual-icon-badge">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3L4 8L12 13L20 8L12 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+                  <path d="M4 13L12 18L20 13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="visual-tag">For Individuals</span>
+            </div>
+
+            <div class="card-header">
+              <div class="title-price-row">
+                <h2 id="plan-starter-title">Starter</h2>
+                <div class="price-display">
+                  <span class="currency">₹</span><span class="price-amount" data-price="starter">499</span><span class="price-period" data-period>/mo</span>
+                </div>
+              </div>
+              <p class="plan-desc">Everything you need to launch personal projects and stay organized.</p>
+              <p class="plan-saving" data-saving="starter">Billed monthly · Cancel anytime</p>
+            </div>
+
+            <div class="card-divider" aria-hidden="true"></div>
+
+            <div class="features-block">
+              <p class="features-label">What's included</p>
+              <ul class="feature-list">
+                <li>
+                  <span class="check-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  Up to 3 active workspaces
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  10 GB encrypted cloud storage
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  Core analytics dashboard
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  5 automated workflows / month
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  Standard email support
+                </li>
+              </ul>
+            </div>
+
+            <div class="card-footer">
+              <button
+                type="button"
+                class="btn btn-card btn-secondary plan-cta"
+                data-plan="starter"
+                aria-pressed="false"
+              >
+                Start with Starter
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Pro Card (Highlighted / Popular) -->
+          <article class="pricing-card pricing-card-pro reveal" data-plan="pro" aria-labelledby="plan-pro-title">
+            <div class="popular-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/>
+              </svg>
+              Most Popular
+            </div>
+
+            <div class="card-visual visual-pro" aria-hidden="true">
+              <div class="visual-icon-badge badge-pro">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M13 2L4 14H12L11 22L20 10H12L13 2Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="visual-tag tag-pro">Best Value</span>
+            </div>
+
+            <div class="card-header">
+              <div class="title-price-row">
+                <h2 id="plan-pro-title">Pro</h2>
+                <div class="price-display">
+                  <span class="currency">₹</span><span class="price-amount" data-price="pro">999</span><span class="price-period" data-period>/mo</span>
+                </div>
+              </div>
+              <p class="plan-desc">Built for growing creators and fast-moving product builders.</p>
+              <p class="plan-saving saving-pro" data-saving="pro">Billed monthly · Most chosen plan</p>
+            </div>
+
+            <div class="card-divider" aria-hidden="true"></div>
+
+            <div class="features-block">
+              <p class="features-label">Everything in Starter, plus</p>
+              <ul class="feature-list">
+                <li>
+                  <span class="check-icon check-pro" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  Unlimited active workspaces
+                </li>
+                <li>
+                  <span class="check-icon check-pro" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  100 GB high-speed cloud storage
+                </li>
+                <li>
+                  <span class="check-icon check-pro" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  Advanced reports &amp; exports
+                </li>
+                <li>
+                  <span class="check-icon check-pro" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  Unlimited automated workflows
+                </li>
+                <li>
+                  <span class="check-icon check-pro" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  Priority 24/7 chat support
+                </li>
+              </ul>
+            </div>
+
+            <div class="card-footer">
+              <button
+                type="button"
+                class="btn btn-card btn-primary plan-cta"
+                data-plan="pro"
+                aria-pressed="false"
+              >
+                Get Pro Now
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Team Card -->
+          <article class="pricing-card reveal" data-plan="team" aria-labelledby="plan-team-title">
+            <div class="card-visual visual-team" aria-hidden="true">
+              <div class="visual-icon-badge badge-team">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M16 11C17.66 11 19 9.66 19 8C19 6.34 17.66 5 16 5C14.34 5 13 6.34 13 8C13 9.66 14.34 11 16 11Z" stroke="currentColor" stroke-width="1.9"/>
+                  <path d="M8 11C9.66 11 11 9.66 11 8C11 6.34 9.66 5 8 5C6.34 5 5 6.34 5 8C5 9.66 6.34 11 8 11Z" stroke="currentColor" stroke-width="1.9"/>
+                  <path d="M2 19C2 16.24 4.69 14 8 14C11.31 14 14 16.24 14 19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M15 14.2C18.2 14.5 22 16.3 22 19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="visual-tag tag-team">For Organizations</span>
+            </div>
+
+            <div class="card-header">
+              <div class="title-price-row">
+                <h2 id="plan-team-title">Team</h2>
+                <div class="price-display">
+                  <span class="currency">₹</span><span class="price-amount" data-price="team">1999</span><span class="price-period" data-period>/mo</span>
+                </div>
+              </div>
+              <p class="plan-desc">Scale collaboration, permissions, and security across your company.</p>
+              <p class="plan-saving" data-saving="team">Billed monthly · Up to 25 seats</p>
+            </div>
+
+            <div class="card-divider" aria-hidden="true"></div>
+
+            <div class="features-block">
+              <p class="features-label">Everything in Pro, plus</p>
+              <ul class="feature-list">
+                <li>
+                  <span class="check-icon check-team" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  Up to 25 team member seats
+                </li>
+                <li>
+                  <span class="check-icon check-team" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  1 TB shared team storage
+                </li>
+                <li>
+                  <span class="check-icon check-team" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  Role-based access &amp; SSO
+                </li>
+                <li>
+                  <span class="check-icon check-team" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  Custom API &amp; webhook limits
+                </li>
+                <li>
+                  <span class="check-icon check-team" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  Dedicated success manager
+                </li>
+              </ul>
+            </div>
+
+            <div class="card-footer">
+              <button
+                type="button"
+                class="btn btn-card btn-secondary plan-cta"
+                data-plan="team"
+                aria-pressed="false"
+              >
+                Choose Team
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Trust strip -->
+        <div class="trust-strip reveal">
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L4 5V11C4 16.55 7.4 21.74 12 23C16.6 21.74 20 16.55 20 11V5L12 2Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+            SSL Encrypted Payments
+          </div>
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8V12L15 15M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            14-Day Money-Back Guarantee
+          </div>
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12L9 17L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Cancel or Switch Anytime
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table Section -->
+    <section class="compare-section" id="compare" aria-labelledby="compare-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow-pill eyebrow-subtle">Plan Comparison</span>
+          <h2 id="compare-heading">Compare every feature side by side</h2>
+          <p>Quickly spot what unlocks as your team and workload expand.</p>
+        </div>
+
+        <div class="compare-card reveal" role="region" aria-label="Feature comparison table" tabindex="0">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Starter</th>
+                <th scope="col" class="col-pro">Pro</th>
+                <th scope="col">Team</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Active workspaces</th>
+                <td>3</td>
+                <td class="col-pro">Unlimited</td>
+                <td>Unlimited</td>
+              </tr>
+              <tr>
+                <th scope="row">Cloud storage</th>
+                <td>10 GB</td>
+                <td class="col-pro">100 GB</td>
+                <td>1 TB</td>
+              </tr>
+              <tr>
+                <th scope="row">Automated workflows</th>
+                <td>5 / mo</td>
+                <td class="col-pro">Unlimited</td>
+                <td>Unlimited</td>
+              </tr>
+              <tr>
+                <th scope="row">Role-based access &amp; SSO</th>
+                <td><span class="dash-icon" aria-label="Not included">—</span></td>
+                <td class="col-pro"><span class="dash-icon" aria-label="Not included">—</span></td>
+                <td><span class="table-check" aria-label="Included">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Support level</th>
+                <td>Email</td>
+                <td class="col-pro">24/7 Chat</td>
+                <td>Dedicated Manager</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-container">
+        <div class="section-heading reveal">
+          <span class="eyebrow-pill eyebrow-subtle">FAQ</span>
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <p>Everything you might want to know before picking a plan.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
+              <span>How much do I save with yearly billing?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" hidden>
+              <p>Choosing yearly billing gives you a 20% discount compared to paying month-to-month across Starter (₹4790/yr), Pro (₹9590/yr), and Team (₹19190/yr).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+              <span>Can I upgrade or downgrade my plan later?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
+              <p>Yes! You can switch between Starter, Pro, and Team at any time. Upgrades apply immediately with prorated billing, and downgrades take effect at the end of your current cycle.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+              <span>Are there any hidden setup or cancellation fees?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
+              <p>None at all. You only pay the exact plan price displayed above, and you can cancel anytime right from your workspace settings.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+              <span>Which plan is best for a growing SaaS startup?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
+              <p>Most builders start with the Pro plan because it unlocks unlimited workspaces, automated workflows, 100 GB storage, and 24/7 priority chat support.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand" aria-label="OrbitFlow Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21C16.97 21 21 16.97 21 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="17.5" cy="6.5" r="2.5" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">Orbit<span>Flow</span></span>
+        </a>
+        <p class="footer-tagline">Modern workflow &amp; collaboration SaaS. Built for InternCircle Project 03.</p>
+      </div>
+
+      <div class="footer-links-group">
+        <a href="#pricing">Pricing</a>
+        <a href="#compare">Compare</a>
+        <a href="#faq">FAQ</a>
+        <button type="button" class="footer-link-btn" id="footer-contact-btn">Contact</button>
+        <button type="button" class="footer-link-btn" id="footer-privacy-btn">Privacy</button>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 OrbitFlow · Responsive Product Pricing Cards</p>
+      <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+        Back to top ↑
+      </button>
+    </div>
+  </footer>
+
+  <!-- Plan Selection / Checkout Preview Modal -->
+  <div class="modal-backdrop" id="plan-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div id="modal-form-view">
+        <span class="modal-badge" id="modal-plan-badge">Selected Plan</span>
+        <h2 id="modal-title">Get started with Pro</h2>
+        <p class="modal-subtitle">Review your selected plan summary and reserve your workspace.</p>
+
+        <div class="modal-summary">
+          <div class="summary-top">
+            <div>
+              <strong id="summary-plan-name">Pro Plan</strong>
+              <span class="summary-cycle" id="summary-cycle">Monthly billing</span>
+            </div>
+            <div class="summary-price" id="summary-price">₹999/mo</div>
+          </div>
+
+          <div class="modal-mini-toggle" role="group" aria-label="Change billing cycle in summary">
+            <button type="button" class="mini-toggle-btn" data-modal-billing="monthly" aria-pressed="true">Monthly</button>
+            <button type="button" class="mini-toggle-btn" data-modal-billing="yearly" aria-pressed="false">Yearly (-20%)</button>
+          </div>
+
+          <p class="summary-savings" id="summary-savings">Switch to yearly to save ₹2,398 every year.</p>
+          <ul class="summary-features" id="summary-features"></ul>
+        </div>
+
+        <form id="checkout-form" novalidate>
+          <div class="form-group">
+            <label for="user-name">Full name</label>
+            <input type="text" id="user-name" name="name" placeholder="e.g. Aarav Sharma" required />
+            <span class="field-error" id="name-error" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="user-email">Work email</label>
+            <input type="email" id="user-email" name="email" placeholder="you@company.com" required />
+            <span class="field-error" id="email-error" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn btn-card btn-primary modal-submit">
+            Confirm Plan Selection
+          </button>
+        </form>
+      </div>
+
+      <div id="modal-success-view" class="modal-success" hidden>
+        <div class="success-ring" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2>You're all set!</h2>
+        <p id="success-message">Your Pro plan preview has been confirmed. Check your inbox for next steps.</p>
+        <button type="button" class="btn btn-card btn-secondary" id="modal-done-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div class="toast" id="toast" hidden></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
